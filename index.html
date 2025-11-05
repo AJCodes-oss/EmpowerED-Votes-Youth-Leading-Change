@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EmpowerED Votes: Youth Leading Change</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 10px;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+        .logo {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+        }
+        .hamburger {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+        .hamburger div {
+            width: 25px;
+            height: 3px;
+            background-color: white;
+            margin: 5px 0;
+            transition: 0.3s;
+        }
+        .hamburger.active div:nth-child(1) {
+            transform: rotate(-45deg) translate(-5px, 6px);
+        }
+        .hamburger.active div:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active div:nth-child(3) {
+            transform: rotate(45deg) translate(-5px, -6px);
+        }
+        .nav-menu {
+            position: fixed;
+            top: 0;
+            left: -250px;
+            width: 250px;
+            height: 100%;
+            background-color: #333;
+            transition: left 0.3s;
+            z-index: 999;
+            padding-top: 60px;
+        }
+        .nav-menu.active {
+            left: 0;
+        }
+        .nav-menu ul {
+            list-style: none;
+            padding: 0;
+        }
+        .nav-menu ul li {
+            padding: 15px;
+            border-bottom: 1px solid #555;
+        }
+        .nav-menu ul li a {
+            color: white;
+            text-decoration: none;
+            display: block;
+        }
+        .nav-menu ul li a:hover {
+            background-color: #555;
+        }
+        .page {
+            display: none;
+            padding: 80px 20px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .page.active {
+            display: block;
+        }
+        h1, h2 {
+            color: #007bff;
+        }
+        .content-section {
+            margin-bottom: 20px;
+        }
+        .fact-box {
+            background-color: #e9ecef;
+            padding: 15px;
+            border-left: 5px solid #007bff;
+            margin: 10px 0;
+        }
+        .visual {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .visual img {
+            max-width: 100%;
+            height: auto;
+        }
+        form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        form label {
+            display: block;
+            margin-top: 10px;
+        }
+        form input, form textarea, form button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        form button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        form button:hover {
+            background-color: #0056b3;
+        }
+        .resources-list {
+            list-style: none;
+            padding: 0;
+        }
+        .resources-list li {
+            margin-bottom: 10px;
+        }
+        .resources-list a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        .resources-list a:hover {
+            text-decoration: underline;
+        }
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="hamburger" id="hamburger">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+        <h1 style="text-align: center; margin: 0;">EmpowerED Votes: Youth Leading Change</h1>
+        <svg class="logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#007bff;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#0056b3;stop-opacity:1" />
+                </linearGradient>
+            </defs>
+            <rect x="10" y="20" width="30" height="40" fill="url(#grad1)" rx="5" ry="5" />
+            <polygon points="15,25 25,15 35,25" fill="#ffffff" />
+            <text x="50" y="50" font-family="Arial" font-size="24" fill="url(#grad1)">EV</text>
+            <path d="M50 70 L60 60 L70 70" stroke="url(#grad1)" stroke-width="3" fill="none" />
+            <circle cx="60" cy="65" r="2" fill="#007bff" />
+        </svg>
+    </header>
+
+    <nav class="nav-menu" id="nav-menu">
+        <ul>
+            <li><a href="#" onclick="showPage('home')">Home</a></li>
+            <li><a href="#" onclick="showPage('content')">Content</a></li>
+            <li><a href="#" onclick="showPage('resources')">Resources</a></li>
+            <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div id="home" class="page active">
+        <h1>Welcome to EmpowerED Votes</h1>
+        <p>EmpowerED Votes is a pioneering youth-led advocacy campaign dedicated to revolutionizing voter participation among Filipino youth and championing transformative reforms, such as lowering the voting age to 16. In the Philippines, a nation grappling with political apathy, only about 40% of eligible youth voters participated in the 2022 elections (COMELEC data), highlighting a critical national crisis of disengagement. This initiative tackles systemic barriers like misinformation, inadequate civic education, and registration hurdles, empowering the next generation to drive inclusive democracy.</p>
+        <p>Youth constitute over 60% of the Philippine population, yet their voices are marginalized in policy-making. By fostering education, grassroots registration drives, and legislative advocacy, EmpowerED Votes ensures that young Filipinos—facing issues like climate change, education access, and economic inequality—can actively shape their future. Join us in this movement for change.</p>
+        <div class="visual">
+            <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Filipino student voting" style="width: 100%; max-width: 600px;">
+            <p>A Filipino student casting a vote in a school election, symbolizing youth empowerment.</p>
+        </div>
+        <p>Why is this vital? Historical data from the Philippine Youth Commission shows that engaged youth lead to stronger democracies. In 2022, youth-driven campaigns increased registrations by 15% in key areas, proving that informed participation can dismantle corruption and elite dominance.</p>
+    </div>
+
+    <div id="content" class="page">
+        <h1>Detailed Information on Youth Voting in the Philippines</h1>
+        <div class="content-section">
+            <h2>Current Challenges</h2>
+            <p>The Philippines faces profound challenges in youth voter turnout, exacerbated by digital misinformation, limited access to civic education in rural areas, and bureaucratic registration barriers. In the 2022 elections, only 38% of 18-24-year-olds voted, compared to 75% of those over 60 (COMELEC statistics). This disparity stems from a lack of trust in institutions, with surveys indicating that 70% of youth believe their votes are ineffective against entrenched corruption (Philippine Youth Commission, 2023).</p>
+            <p>Additionally, socioeconomic factors play a role: Many young Filipinos prioritize education and employment over politics, while urban-rural divides limit access to polling stations. The rise of social media has both helped and hindered, spreading awareness but also fake news that discourages participation.</p>
+            <div class="fact-box">
+                <strong>Fact:</strong> A 2023 UN report on youth participation in Asia-Pacific noted that the Philippines ranks low due to inadequate voter education programs, with only 45% of youth understanding basic electoral processes.
+            </div>
+        </div>
+        <div class="content-section">
+            <h2>Proposed Solutions</h2>
+            <p>EmpowerED Votes advocates for bold solutions, including lowering the voting age to 16, aligning with global standards in countries like Brazil and Argentina where it boosted youth engagement by 20-30%. This reform, permissible under the 1987 Philippine Constitution via legislative amendment, would empower teens to influence policies on education, climate action, and digital rights.</p>
+            <p>Other initiatives include mandatory civic education in schools, digital registration apps, and youth-led media campaigns to combat disinformation. By integrating technology, such as AI-driven voter info bots, we can create an accessible democracy.</p>
+            <div class="visual">
+                <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Filipino youth advocating">
+                <p>Filipino students advocating for voting rights in a community forum.</p>
+            </div>
+        </div>
+        <div class="content-section">
+            <h2>Success Stories and Impact</h2>
+            <p>In 2022, youth groups like those affiliated with EmpowerED Votes organized "Vote for Change" drives, resulting in a 15% registration surge in urban centers like Manila. Internationally, Scotland's 2019 age reduction to 16 increased turnout by 20%, inspiring similar movements.</p>
+            <p>Locally, initiatives by the Philippine Youth Commission have trained over 50,000 young leaders, leading to policy wins like expanded digital voting pilots. These efforts demonstrate that youth, when empowered, can drive systemic change, reducing inequality and fostering innovation.</p>
+            <div class="fact-box">
+                <strong>Fact:</strong> The World Bank estimates that increasing youth voter turnout by 10% could add $2 billion annually to the Philippine economy through better governance and reduced corruption.
+            </div>
+        </div>
+        <div class="visual">
+            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Filipino youth protest" style="width: 100%; max-width: 600px;">
+            <p>Filipino students protesting for expanded voting rights and youth inclusion in politics.</p>
+        </div>
+    </div>
+
+    <div id="resources" class="page">
+        <h1>Resources for Youth Voting Advocacy</h1>
+        <p>Dive deeper into the world of youth voting with these curated resources, tools, and organizations. From official government sites to global reports, these will equip you to lead change in the Philippines and beyond.</p>
+        <ul class="resources-list">
+            <li><a href="https://comelec.gov.ph/" target="_blank">COMELEC Official Website</a> - Register to vote, access election data, and explore voter education tools.</li>
+            <li><a href="https://nyc.gov.ph/" target="_blank">Philippine Youth Commission</a> - In-depth reports, programs, and statistics on youth participation and empowerment.</li>
+            <li><a href="https://www.rappler.com/nation/politics/elections-2022/youth-voters/" target="_blank">Rappler Article on Youth Voters</a> - Comprehensive analysis of 2022 turnout trends.</li>
+            <li><a href="https://www.unicef.org/philippines/rights-and-protection/youth-participation" target="_blank">UNICEF Philippines: Youth Participation</a> - Global perspectives on youth rights and engagement.</li>
+            <li><a href="https://www.abs-cbn.com/news" target="_blank">ABS-CBN News on Elections</a> - Latest updates on Philippine politics and youth involvement.</li>
+        </ul>
+        <div class="visual">
+            <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Books and resources on voting" style="width: 100%; max-width: 600px;">
+            <p>Resources for civic education and voter empowerment.</p>
+        </div>
+    </div>
+
+    <div id="contact" class="page">
+        <h1>Get Involved with EmpowerED Votes</h1>
+        <p>Join our movement! Fill out this form to sign up for updates, volunteer, or share your story. Submissions will be sent via email.</p>
+        <form action="https://formspree.io/f/your-form-id" method="POST">
+            <label for="name">Full Name:</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="email">Email Address:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="age">Age:</label>
+            <input type="number" id="age" name="age" min="15" max="30" required>
+
+            <label for="message">Why do you want to get involved?</label>
+            <textarea id="message" name="message" rows="4" required></textarea>
+
+            <button type="submit">Submit</button>
+        </form>
+        <p>Thank you for your interest! We'll be in touch soon.</p>
+    </div>
+
+    <footer>
+        &copy; 2023 EmpowerED Votes. All rights reserved.
+    </footer>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            hamburger.classList.remove('active');
+            navMenu.classList.remove('active');
+        }
+    </script>
+</body>
+</html>
